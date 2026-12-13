@@ -246,6 +246,78 @@ body.modal{overflow:hidden}
 .cart-note{min-height:1.2em;margin:10px 0 0;text-align:center;font-size:13px;opacity:.7}
 @media (max-height:780px){.cart-stage{height:128px}.cart-head{padding-top:18px}}
 @media (prefers-reduced-motion:reduce){.cart-checkout,.cart-close,.ci-qty button{transition:none}}
+/* ---------- questions: each one is a wrapper you open ---------- */
+#faq{position:relative;z-index:3;--crimp:8px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:start;padding:clamp(96px,10vw,150px) clamp(20px,4.5vw,64px) clamp(72px,8vw,120px);background:var(--cream);color:var(--ink);font-family:Anybody,Inter,system-ui,sans-serif}
+.faq-side{position:sticky;top:clamp(110px,14vh,150px)}
+.fh{margin:0;font-size:clamp(56px,7.4vw,112px);line-height:.88}
+.faq-lede{margin:28px 0 0;max-width:30ch;font-size:clamp(16px,1.25vw,18px);line-height:1.5}
+.faq-go,.a-go{height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--cream);font-weight:650;font-size:15px;transition:translate .2s var(--ease)}
+.faq-go{margin-top:24px}
+.a-go{margin-top:18px}
+.faq-go:hover,.a-go:hover{translate:0 -2px}
+.faq-list{display:flex;flex-direction:column;gap:14px}
+.qa{display:grid;grid-template-rows:auto 0fr;transition:grid-template-rows .55s var(--ease)}
+.qa.open{grid-template-rows:auto 1fr}
+.q{margin:0}
+.q button{width:100%;min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 34px 18px 38px;text-align:left;font-size:clamp(21px,1.9vw,28px);font-weight:780;font-stretch:72%;line-height:1.05}
+.q button:focus-visible{outline-offset:-10px}
+.tog{flex:none;position:relative;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .2s,color .2s,rotate .45s var(--ease)}
+.tog::before,.tog::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:2px;background:currentColor}
+.tog::after{rotate:90deg}
+.q button:hover .tog{background:var(--ink);color:var(--cream)}
+.qa.open .tog{rotate:135deg}
+.a{min-height:0;overflow:hidden}
+.a-in{max-width:62ch;padding:0 38px 30px;opacity:0;translate:0 -10px;transition:opacity .3s,translate .45s var(--ease)}
+.qa.open .a-in{opacity:1;translate:0 0;transition-delay:.12s}
+.a-in p{margin:0;font-size:17px;line-height:1.55;font-weight:450}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(28,26,31,.28)}
+.nuts{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.nuts li{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:rgba(255,255,255,.45);font-size:14.5px;font-weight:500}
+.nuts b{font-weight:750}
+.ingr-pick{display:flex;flex-wrap:wrap;gap:8px}
+.ingr-pick button{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 8px;border-radius:99px;background:rgba(255,255,255,.45);font-size:14.5px;font-weight:600;transition:background .2s,color .2s}
+.ingr-pick button:hover{background:rgba(255,255,255,.75)}
+.ingr-pick button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.a-in .ingr{margin-top:16px}
+
+/* ---------- footer: an open box of bars ---------- */
+#foot{position:relative;z-index:3;overflow:hidden;background:var(--cream);color:var(--ink);font-family:Anybody,Inter,system-ui,sans-serif}
+.shelf{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(40px,5vw,64px) clamp(20px,4.5vw,64px) 0}
+.shelf-ask{margin:0 0 clamp(100px,9vw,132px);max-width:11ch;font-size:clamp(26px,2.6vw,38px);font-weight:820;font-stretch:64%;line-height:.95}
+.shelf-bars{display:flex;align-items:flex-end;gap:clamp(6px,1.4vw,22px);margin-right:clamp(0px,4vw,60px)}
+.sbar{position:relative;width:clamp(64px,7.4vw,108px);margin-bottom:calc(-1 * clamp(64px,6.8vw,100px));translate:0 115%;rotate:var(--r);transition:translate .8s var(--ease) var(--d),rotate .4s var(--ease)}
+.sbar .spr{width:100%;filter:drop-shadow(0 6px 10px rgba(28,26,31,.25))}
+#foot.in .sbar{translate:0 0}
+#foot.ready .sbar{transition:translate .35s var(--ease),rotate .35s var(--ease)}
+#foot.in .sbar:hover,#foot.in .sbar:focus-visible{translate:0 -28px;rotate:0deg}
+.sbar:focus-visible{outline-offset:6px;border-radius:8px}
+.tag{position:absolute;left:50%;bottom:calc(100% + 10px);translate:-50% 6px;opacity:0;padding:7px 12px;border-radius:10px;background:var(--ink);color:var(--cream);font-size:13px;font-weight:650;white-space:nowrap;pointer-events:none;transition:opacity .2s,translate .25s var(--ease)}
+.sbar:hover .tag,.sbar:focus-visible .tag{opacity:1;translate:-50% 0}
+.foot-box{position:relative;z-index:1;padding:clamp(60px,6vw,88px) clamp(20px,4.5vw,64px) calc(28px + env(safe-area-inset-bottom));border-radius:clamp(22px,2.6vw,36px) clamp(22px,2.6vw,36px) 0 0;background:var(--dark);color:var(--cream);box-shadow:inset 0 14px 0 #26272d}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
+.fd-h{margin:0;max-width:13ch;font-size:clamp(32px,3.4vw,52px);font-weight:860;font-stretch:60%;line-height:.92;text-transform:uppercase}
+.fd-p{margin:14px 0 0;font-size:16px;line-height:1.5;opacity:.75}
+.fd-row{display:flex;gap:10px;max-width:520px;margin-top:22px}
+.fd input{flex:1;min-width:0;height:54px;padding:0 22px;border-radius:99px;border:1.5px solid rgba(240,232,224,.35);background:transparent;color:inherit;font:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.fd input::placeholder{color:rgba(240,232,224,.45)}
+.fd input:focus{outline:none;border-color:var(--cream);box-shadow:0 0 0 4px rgba(240,232,224,.16)}
+.fd input[aria-invalid="true"]{border-color:#d396a7}
+.fd.done input{border-color:#94bdb4}
+.fd button{flex:none;height:54px;padding:0 24px;border-radius:99px;background:var(--cream);color:var(--dark);font-size:16px;font-weight:750;transition:translate .2s var(--ease)}
+.fd button:hover{translate:0 -2px}
+.fd-note{min-height:1.5em;margin:12px 0 0;font-size:14px;opacity:.8}
+.fd.shake .fd-row{animation:shake .4s}
+@keyframes shake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
+.foot-nav{display:flex;justify-content:flex-end;gap:clamp(40px,6vw,96px)}
+.foot-nav h3{margin:0 0 12px;font-size:14px;font-weight:600;opacity:.55}
+.foot-nav a,.foot-nav button{display:block;width:fit-content;padding:5px 0;font-size:clamp(20px,1.7vw,24px);font-weight:760;font-stretch:78%;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease)}
+.foot-nav a:hover,.foot-nav button:hover{background-size:100% 2px}
+.foot-base{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:clamp(48px,6vw,80px);padding-top:22px;border-top:1px solid rgba(240,232,224,.16);font-size:14px}
+.foot-brand{display:flex;align-items:center;gap:12px;opacity:.85}
+.foot-brand .mark{width:30px;height:30px}
+.foot-brand .mark .d{fill:var(--cream)}.foot-brand .mark .m{fill:var(--dark)}
+.foot-top{flex:none;height:40px;padding:0 18px;border-radius:99px;border:1.5px solid rgba(240,232,224,.4);font-weight:650;transition:background .2s,color .2s}
+.foot-top:hover{background:var(--cream);color:var(--dark)}
 #arOverlay{position:fixed;inset:0;z-index:120;pointer-events:none}
 #arOverlay .ar-close{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;height:40px;padding:0 18px;border-radius:99px;background:rgba(255,255,255,.9);color:var(--ink);font-weight:600;font-size:14px;pointer-events:auto}
 #arOverlay .ar-tip{position:absolute;left:16px;right:16px;bottom:calc(28px + env(safe-area-inset-bottom));margin:0;text-align:center;color:#fff;font:500 14px var(--mono);text-shadow:0 1px 6px rgba(0,0,0,.6)}
@@ -314,6 +386,26 @@ body.modal{overflow:hidden}
   #nav.dark .pill{background:rgba(25,26,30,.6)}
   .tc{width:20px;height:20px;font-size:10px}
   #buy{display:flex;width:100%;margin-top:24px}
+
+  #faq{grid-template-columns:1fr;gap:28px;padding:76px 14px 64px}
+  .faq-side{position:static;padding:0 4px}
+  .fh{font-size:56px}
+  .q button{min-height:78px;padding:16px 24px 16px 28px;font-size:21px}
+  .tog{width:38px;height:38px}
+  .a-in{padding:0 26px 24px 28px}
+  .a-in p{font-size:16px}
+  .shelf{flex-direction:column;align-items:flex-start;gap:20px;padding:48px 18px 0}
+  .shelf-ask{margin:0;max-width:none}
+  .shelf-bars{align-self:center;gap:min(2vw,10px);margin:0}
+  .sbar{width:min(15.5vw,80px);margin-bottom:max(-11vw,-56px)}
+  .tag{display:none}
+  .foot-box{padding:56px 18px calc(96px + env(safe-area-inset-bottom))}
+  .foot-grid{grid-template-columns:1fr;gap:44px}
+  .foot-nav{justify-content:flex-start}
+  .fd-row{flex-direction:column}
+  .fd input{flex:none;width:100%}
+  .fd button{width:100%}
+  .foot-base{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:359.98px){
   .wm{display:none}
@@ -352,7 +444,7 @@ body.modal{overflow:hidden}
   </a>
   <nav class="pill" aria-label="Sections">
     <span class="hl" aria-hidden="true"></span>
-    <a href="#flavors">Flavors</a><a href="#inside">Inside</a><a href="#shop">Shop</a><a href="#range">Range</a>
+    <a href="#flavors">Flavors</a><a href="#inside">Inside</a><a href="#shop">Shop</a><a href="#range">Range</a><a href="#faq">FAQ</a>
   </nav>
   <div class="right">
     <a class="chip off" href="#range">% OFF</a>
@@ -432,7 +524,70 @@ body.modal{overflow:hidden}
     <div class="thumbs"></div>
     <button id="buy" type="button" disabled><span class="bl">Pick 3 more</span><span class="pr">$7.48</span></button>
   </section>
+
+  <section id="faq" aria-labelledby="faqH">
+    <div class="faq-side">
+      <h2 id="faqH" class="disp fh"><span class="ln"><span>BEFORE</span></span><span class="ln"><span>YOU BITE</span></span></h2>
+      <p class="faq-lede">Still deciding? A single bar is $2.99, so trying one costs less than a coffee.</p>
+      <button class="faq-go" type="button" data-go="#shop">Shop single bars</button>
+    </div>
+    <div class="faq-list">
+      <div class="qa wrap" style="--c:#94bdb4">
+        <h3 class="q"><button type="button" id="q1" aria-expanded="false" aria-controls="a1"><span>How much protein is in a bar?</span><i class="tog" aria-hidden="true"></i></button></h3>
+        <div class="a" id="a1" role="region" aria-labelledby="q1"><div class="a-in"><p>12 grams in every bar, from pea protein. It's the same in all five flavours, so you can pick by taste.</p></div></div>
+      </div>
+      <div class="qa wrap" style="--c:#b79474">
+        <h3 class="q"><button type="button" id="q2" aria-expanded="false" aria-controls="a2"><span>Which bars contain nuts?</span><i class="tog" aria-hidden="true"></i></button></h3>
+        <div class="a" id="a2" role="region" aria-labelledby="q2"><div class="a-in"><p>All five do, so they aren't suitable if you have a nut allergy.</p><ul class="nuts"></ul></div></div>
+      </div>
+      <div class="qa wrap" style="--c:#d1ad6c">
+        <h3 class="q"><button type="button" id="q3" aria-expanded="false" aria-controls="a3"><span>What does "pressed, not baked" mean?</span><i class="tog" aria-hidden="true"></i></button></h3>
+        <div class="a" id="a3" role="region" aria-labelledby="q3"><div class="a-in"><p>The oats, nuts and fruit are pressed together cold instead of baked. The bar stays soft and chewy, and the fruit keeps its flavour.</p></div></div>
+      </div>
+      <div class="qa wrap" style="--c:#ab9ac4">
+        <h3 class="q"><button type="button" id="q4" aria-expanded="false" aria-controls="a4"><span>How does the 3 pack work?</span><i class="tog" aria-hidden="true"></i></button></h3>
+        <div class="a" id="a4" role="region" aria-labelledby="q4"><div class="a-in"><p>Pick any three flavours, repeats included. You pay $7.48 instead of $8.97 for three single bars.</p><button class="a-go" type="button" data-go="#range">Build a 3 pack</button></div></div>
+      </div>
+      <div class="qa wrap" style="--c:#d396a7">
+        <h3 class="q"><button type="button" id="q5" aria-expanded="false" aria-controls="a5"><span>What's in each flavour?</span><i class="tog" aria-hidden="true"></i></button></h3>
+        <div class="a" id="a5" role="region" aria-labelledby="q5"><div class="a-in"><div class="ingr-pick" role="group" aria-label="Choose a flavour"></div><p class="ingr" aria-live="polite"></p></div></div>
+      </div>
+      <div class="qa wrap" style="--c:#94bdb4">
+        <h3 class="q"><button type="button" id="q6" aria-expanded="false" aria-controls="a6"><span>How should I store them?</span><i class="tog" aria-hidden="true"></i></button></h3>
+        <div class="a" id="a6" role="region" aria-labelledby="q6"><div class="a-in"><p>Somewhere cool and dry, out of direct sun. The best-before date is printed on the back of each wrapper.</p></div></div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer id="foot">
+  <div class="shelf">
+    <p class="shelf-ask">One more for the road?</p>
+    <div class="shelf-bars" role="group" aria-label="Add a bar to your basket"></div>
+  </div>
+  <div class="foot-box">
+    <div class="foot-grid">
+      <form class="fd" novalidate>
+        <h2 class="fd-h">First dibs on new flavours</h2>
+        <p class="fd-p">One email when a new flavour lands. Nothing else.</p>
+        <div class="fd-row">
+          <label class="sr" for="fdEmail">Email address</label>
+          <input id="fdEmail" type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-describedby="fdNote" required>
+          <button type="submit">Get first dibs</button>
+        </div>
+        <p class="fd-note" id="fdNote" role="status"></p>
+      </form>
+      <nav class="foot-nav" aria-label="Footer">
+        <div><h3>Shop</h3><a href="#flavors">Flavours</a><a href="#shop">Single bars</a><a href="#range">3 pack</a><button type="button" class="foot-bag">Your basket</button></div>
+        <div><h3>Learn</h3><a href="#inside">What's inside</a><a href="#faq">Questions</a></div>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span class="foot-brand"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><circle class="d" cx="18" cy="18" r="18"/><path class="m" d="M7.6 26.2 9.8 21.8H23.4L21.2 26.2ZM10.6 20.2 12.8 15.8H26.2L24 20.2ZM13.6 14.2 15.8 9.8H24.6C26.4 9.8 27.9 8.9 29 7.4 29.3 10.9 27.6 14.2 23.6 14.2Z"/></svg>© 2026 Stride. Plant protein bars, pressed not baked.</span>
+      <button type="button" class="foot-top">Back to top</button>
+    </div>
+  </div>
+</footer>
 
 <aside id="cart" aria-hidden="true" inert>
   <div class="cart-scrim"></div>
@@ -552,7 +707,7 @@ const geo = { u: 1, spread: 1, cx: 0, cy: 0 };
 const hero = $('#flavors'), revealEl = $('.reveal'), titleEl = $('#title'), titleSr = $('#titleSr'), countEl = $('#count');
 const inside = $('#inside'), inBar = $('#inBar'), inFront = $('#inFront'), frontFrame = $('.ff'), numEl = $('.in-num'), headEl = $('.in-head'), capEl = $('.in-cap'), darkEl = $('.in-dark');
 const shop = $('#shop'), strip = $('.cards'), range = $('#range'), nav = $('#nav'), pill = $('.pill'), hl = $('.hl'), bagEl = $('.bag'), badge = $('.badge'), grabEl = $('#grab');
-const navLinks = $$('.pill a'), sections = [hero, inside, shop, range];
+const navLinks = $$('.pill a'), sections = [hero, inside, shop, range, $('#faq')], footBox = $('.foot-box');
 
 /* ================= sprites, cards, thumbs ================= */
 strip.innerHTML = FLAVS.map((f, i) => `
@@ -1601,6 +1756,81 @@ once(range, 0.3, () => {
   [0, 1, 2].forEach(k => setTimeout(() => { if (!touched) addToPack(mod(flav + k, 5)); }, 250 + 160 * k));
 });
 
+/* ================= questions ================= */
+const scrollToEl = t => scrollToY(t.getBoundingClientRect().top + scrollY);
+const NUT_RE = /peanuts|almonds|cashews|hazelnuts|walnuts|pecans|pistachios/i;
+// nut list and ingredient switcher read FLAVS, so they stay in step with the products
+$('.nuts').innerHTML = FLAVS.map(f => `<li style="--c:${f.col}"><span class="dot"></span>${f.name}: <b>${(f.ingr.match(NUT_RE) || ['nuts'])[0].toLowerCase()}</b></li>`).join('');
+const ingrPick = $('.ingr-pick'), ingrText = $('.ingr');
+ingrPick.innerHTML = FLAVS.map((f, i) => `<button type="button" data-f="${i}" aria-pressed="false" style="--c:${f.col}"><span class="dot"></span>${f.name}</button>`).join('');
+function showIngr(f, animate) {
+  $$('button', ingrPick).forEach((b, i) => b.setAttribute('aria-pressed', String(i === f)));
+  ingrText.textContent = FLAVS[f].ingr;
+  if (animate && !RM) ingrText.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 350, easing: 'cubic-bezier(.22,.8,.24,1)' });
+}
+showIngr(0, false);
+ingrPick.addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) showIngr(+b.dataset.f, true); });
+$$('.qa').forEach(qa => {
+  const btn = $('.q button', qa), panel = $('.a', qa);
+  panel.inert = true; // closed answers stay out of the tab order
+  btn.addEventListener('click', () => {
+    const open = !qa.classList.contains('open');
+    qa.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    panel.inert = !open;
+    // the wrapper gives a little as it's torn open, and settles as it closes
+    if (!RM) qa.animate([{ scale: '1 1' }, { scale: open ? '1.012 .965' : '.992 1.015', offset: 0.35 }, { scale: '1 1' }], { duration: 420, easing: 'ease-out' });
+  });
+});
+$$('#faq [data-go]').forEach(b => b.addEventListener('click', () => { const t = $(b.dataset.go); if (t) scrollToEl(t); }));
+once($('#faq'), 0.2, () => $('#faq').classList.add('in'));
+
+/* ================= footer: box of bars, first dibs, links ================= */
+const foot = $('#foot'), shelfBars = $('.shelf-bars');
+const SHELF_TILT = [-6, 3, -2, 5, -4];
+shelfBars.innerHTML = FLAVS.map((f, i) => `<button type="button" class="sbar" data-f="${i}" style="--r:${SHELF_TILT[i]}deg;--d:${i * 90}ms" aria-label="Add a bag of ${f.name} to the cart, ${money(BAG_PRICE)}"><span class="tag" aria-hidden="true">Add ${f.name}, ${money(BAG_PRICE)}</span><i class="spr" data-wr="${i}"></i></button>`).join('');
+$$('.spr', shelfBars).forEach(sprite);
+shelfBars.addEventListener('click', e => {
+  const b = e.target.closest('.sbar');
+  if (!b) return;
+  const f = +b.dataset.f, spr = $('.spr', b);
+  if (!RM) spr.animate([{ translate: '0 0' }, { translate: '0 -14px', scale: '1.04 .96', offset: 0.4 }, { translate: '0 0' }], { duration: 420, easing: 'ease-out' });
+  flyToCart([spr], () => { addToCart({ type: 'bag', flavs: [f] }); toast(`${FLAVS[f].name} added to your basket`); });
+});
+// the one unprompted moment: bars rise out of the box as the footer arrives
+once(foot, 0.2, () => { foot.classList.add('in'); setTimeout(() => foot.classList.add('ready'), RM ? 0 : 1300); });
+
+const fd = $('.fd'), fdEmail = $('#fdEmail'), fdNote = $('#fdNote');
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+fd.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = fdEmail.value.trim();
+  if (!EMAIL_RE.test(v)) {
+    fd.classList.remove('done');
+    fdEmail.setAttribute('aria-invalid', 'true');
+    fdNote.textContent = v ? 'That email looks incomplete. Check it and try again.' : 'Enter your email address to get first dibs.';
+    if (!RM) { fd.classList.remove('shake'); void fd.offsetWidth; fd.classList.add('shake'); }
+    fdEmail.focus();
+    return;
+  }
+  fdEmail.removeAttribute('aria-invalid');
+  fd.classList.add('done');
+  fdNote.textContent = "Thanks! This is a demo store, so sign-ups aren't saved yet.";
+});
+fdEmail.addEventListener('input', () => {
+  if (!fdEmail.hasAttribute('aria-invalid')) return;
+  fdEmail.removeAttribute('aria-invalid');
+  fdNote.textContent = '';
+});
+$$('.foot-nav a').forEach(a => a.addEventListener('click', e => {
+  const t = $(a.getAttribute('href'));
+  if (!t) return;
+  e.preventDefault();
+  scrollToEl(t);
+}));
+$('.foot-bag').addEventListener('click', openCart);
+$('.foot-top').addEventListener('click', () => scrollToY(0));
+
 /* ================= nav ================= */
 let activeSec = -1;
 function placeHl() {
@@ -1612,11 +1842,12 @@ function placeHl() {
 function updateNav() {
   let a = 0;
   sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= 0.35 * vh) a = i; });
+  // light text over the dark builder, and again once the dark footer box slides under the nav
+  nav.classList.toggle('dark', a === 3 || footBox.getBoundingClientRect().top <= nav.offsetHeight / 2);
   if (a === activeSec) return;
   activeSec = a;
   navLinks.forEach((l, i) => { l.classList.toggle('on', i === a); if (i === a) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
-  pill.classList.toggle('light', a === 2);
-  nav.classList.toggle('dark', a === 3);
+  pill.classList.toggle('light', a === 2 || a === 4);
   placeHl();
 }
 
